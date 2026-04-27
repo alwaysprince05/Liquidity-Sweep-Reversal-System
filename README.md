@@ -1,60 +1,46 @@
-# Liquidity Sweep Reversal Trading System (Smart Money Concept)
+# Liquidity Sweep Reversal Trading System
 
-## dev/creator: princemaurya
+## Overview
+This project is a quantitative trading dashboard that detects liquidity sweeps (fake breakouts) and trades reversals, inspired by Smart Money Concepts (SMC). It has been transformed into a modern, SaaS-grade web application featuring a highly interactive dashboard.
 
-This project is a Python-based trading system that detects liquidity sweeps (fake breakouts) and trades reversals, inspired by Smart Money Concepts (SMC) in technical analysis.
+## Key Features
+- **Automated Detection**: Identifies liquidity zones (support/resistance) and fake breakouts (sweeps).
+- **Quantitative Strategy**: Executes reversal trades with systematic risk/reward logic.
+- **Premium Dashboard UI**: Dark-mode, glassmorphism design for a professional look.
+- **Interactive Visualizations**: 
+  - Dynamic Candlestick charts with automated support/resistance plotting.
+  - Sweep annotations mapping exact market entry points.
+  - Interactive Equity Area charts tracking account growth.
+- **Trade History**: Data tables detailing entry, target, and PnL for each setup.
 
----
+## Technology Stack
+- **Backend**: Python, FastAPI, Pandas, NumPy (Data processing & algorithmic detection).
+- **Frontend**: Vite, React, Recharts, ApexCharts (Interactive Data Visualization).
 
-## What is this project about?
+## How to Run locally
 
-- **Goal:**
-  - Identify liquidity zones (equal highs/lows)
-  - Detect sweeps (fake breakouts above resistance or below support)
-  - Enter reversal trades after sweeps
-  - Visualize trades, sweeps, and performance with clear, annotated charts (including 3D view)
-
-- **Features:**
-  - OHLC data analysis
-  - Automated detection of support/resistance and sweeps
-  - Trade simulation with fixed risk/reward
-  - Performance metrics: win rate, returns, drawdown
-  - 3D and 2D visualizations
-
-- **Technologies:**
-  - Python 3.10+
-  - pandas, numpy, matplotlib
-
----
-
-## How to fork and run
-
-1. **Fork this repository** on GitHub (click the "Fork" button at the top right).
-2. **Clone your fork** to your local machine:
+1. **Install Backend Dependencies** (Requires Python 3.10+):
    ```bash
-   git clone https://github.com/YOUR_USERNAME/Liquidity-Sweep-Reversal-System.git
+   python3 -m venv venv
+   source venv/bin/activate
+   pip install -r backend/requirements.txt
    ```
-3. **Install dependencies**:
+
+2. **Install Frontend Dependencies**:
    ```bash
-   pip install pandas numpy matplotlib
+   cd frontend
+   npm install
+   cd ..
    ```
-4. **Add your OHLC data** as `ohlc.csv` (or use the sample provided).
-5. **Run the system**:
+
+3. **Start the System**:
+   You can run both the backend and frontend simultaneously using the provided script:
    ```bash
-   python main.py
+   chmod +x run.sh
+   ./run.sh
    ```
-6. **View results**: Annotated charts and performance summary will display.
+   * The FastAPI backend will start on `http://localhost:8000`.
+   * The Vite React frontend will start on `http://localhost:5173`. Open this URL in your browser to view the dashboard.
 
----
-
-## Relevant Wikipedia Links
-
-- [Support and resistance](https://en.wikipedia.org/wiki/Support_and_resistance)
-- [Stop hunting](https://en.wikipedia.org/wiki/Stop_hunting)
-- [Technical analysis](https://en.wikipedia.org/wiki/Technical_analysis)
-- [Risk management](https://en.wikipedia.org/wiki/Risk_management)
-- [Backtesting](https://en.wikipedia.org/wiki/Backtesting)
-
----
-
-Happy trading!
+## License
+MIT License - Copyright (c) 2026 princemaurya.
